@@ -9,19 +9,19 @@ async function connect() {
 }
 
 const schema = new Schema(
-  'Car',
+  'Note',
   {
-    make: { type: 'string' },
-    model: { type: 'string' },
+    title: { type: 'string' },
+    type: { type: 'string' },
+    link: { type: 'string' },
     image: { type: 'string' },
-    description: { type: 'string' },
   },
   {
     dataStructure: 'JSON',
   }
 );
 
-export async function createCar(data: any) {
+export async function createNote(data: any) {
   await connect();
 
   const repository = new Repository(schema, client);
@@ -30,7 +30,7 @@ export async function createCar(data: any) {
   return id;
 }
 
-export async function getCar(id: string) {
+export async function getNote(id: string) {
   await connect();
 
   const repository = new Repository(schema, client);
@@ -44,16 +44,29 @@ export async function createIndex() {
     await repository.createIndex();
 }
 
-export async function searchCars(q: string) {
+export async function searchNotes(q: string) {
     await connect();
 
     const repository = new Repository(schema, client);
 
-    const cars = await repository.search()
-        .where('make').equals(q)
-        .or('model').equals(q)
-        .or('description').matches(q)
-        .returnAll();
-
-    return cars;
+    try {
+        const notes = await repository.search()
+            .where('title').equals(q)
+            .or('type').equals(q)
+            .or('link').matches(q)
+            .returnAll();
+        return notes;
+    } catch (err: any) {
+        // If the index does not exist (or is outdated), recreate it and retry once
+        if (err?.message?.includes('Unknown Index name') || err?.message?.includes('no such index')) {
+            await repository.createIndex();
+            const notes = await repository.search()
+                .where('title').equals(q)
+                .or('type').equals(q)
+                .or('link').matches(q)
+                .returnAll();
+            return notes;
+        }
+        throw err;
+    }
 }

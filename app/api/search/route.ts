@@ -1,16 +1,16 @@
 import { NextResponse } from 'next/server';
-import { searchCars } from '../../lib/redis';
+import { searchNotes } from '@/lib/redis';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const q = searchParams.get('q') || '';
-  const cars = await searchCars(q);
-  return NextResponse.json({ cars });
+  const notes = await searchNotes(q);
+  return NextResponse.json({ notes });
 }
 
 export async function POST(request: Request) {
   const body = await request.json();
   const { query } = body;
-  const cars = await searchCars(query);
-  return NextResponse.json({ hits: cars });
+  const notes = await searchNotes(query);
+  return NextResponse.json({ hits: notes });
 }

@@ -1,7 +1,7 @@
 "use client"
 import { useState } from 'react';
 
-export default function SearchForm() {
+export default function Search() {
   const [hits, setHits] = useState([]);
   const [query, setQuery] = useState('');
 
@@ -29,8 +29,8 @@ export default function SearchForm() {
             type="text" 
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search cars..." 
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            placeholder="Search notes..." 
+            className="flex-1 px-4 py-2 border text-black border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
           <button 
             type="submit" 
@@ -43,8 +43,10 @@ export default function SearchForm() {
       <div className="space-y-4">
         {hits.map((hit: any) => (
           <div key={hit.id} className="p-4 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-            <h3 className="text-lg font-semibold text-gray-800">{hit.name}</h3>
-            <p className="text-gray-600">{hit.description}</p>
+            <h3 className="text-lg font-semibold text-gray-800">{hit.title}</h3>
+            <a href={hit.link} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline break-all">
+              {hit.link}
+            </a>
           </div>
         ))}
       </div>

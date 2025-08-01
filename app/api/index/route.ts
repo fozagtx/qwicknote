@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createIndex } from '../../../lib/redis';
+import { createIndex } from '@/lib/redis';
 
 export async function GET(request: Request) {
   await createIndex();

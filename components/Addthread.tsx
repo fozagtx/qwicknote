@@ -1,15 +1,34 @@
 'use client'
 
 import { useState } from 'react';
+import { Button } from './ui/button';
+import * as z from 'zod';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+
+const formSchema = z.object({
+  title: z.string().min(1, 'Title is required'),
+  link: z.string().min(1, 'Link is required'),
+  image: z.string().min(1, 'Image is required'),
+})
+
+
 
 export default function AddThread() {
   const [formData, setFormData] = useState({
     title: '',
-    type: '',
     link: '',
     image: '',
   });
 
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      title: '',
+      link: '',
+      image: '',
+    },
+  });
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -29,7 +48,6 @@ export default function AddThread() {
       alert('Note added successfully!');
       setFormData({
         title: '',
-        type: '',
         link: '',
         image: '',
       });
@@ -53,22 +71,7 @@ export default function AddThread() {
             value={formData.title}
             onChange={handleChange}
             required
-            className="w-full px-3 py-2 border text-black border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="type" className="block text-black text-sm font-medium text-gray-700 mb-1">
-            Type
-          </label>
-          <input
-            type="text"
-            id="type"
-            name="type"
-            value={formData.type}
-            onChange={handleChange}
-            required
-            className="w-full px-3 py-2 border border-gray-300 rounded-md text-black shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 border text-black border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-black focus:border-black"
           />
         </div>
         <div>
@@ -100,12 +103,12 @@ export default function AddThread() {
           />
         </div>
 
-        <button
+        <Button
           type="submit"
           className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
         >
         add thread
-        </button>
+        </Button>
       </form>
     </div>
   );

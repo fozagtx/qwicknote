@@ -12,7 +12,6 @@ const schema = new Schema(
   'Note',
   {
     title: { type: 'string' },
-    type: { type: 'string' },
     link: { type: 'string' },
     image: { type: 'string' },
   },
@@ -52,17 +51,14 @@ export async function searchNotes(q: string) {
     try {
         const notes = await repository.search()
             .where('title').equals(q)
-            .or('type').equals(q)
             .or('link').matches(q)
             .returnAll();
         return notes;
     } catch (err: any) {
-        // If the index does not exist (or is outdated), recreate it and retry once
         if (err?.message?.includes('Unknown Index name') || err?.message?.includes('no such index')) {
             await repository.createIndex();
             const notes = await repository.search()
                 .where('title').equals(q)
-                .or('type').equals(q)
                 .or('link').matches(q)
                 .returnAll();
             return notes;

@@ -86,7 +86,7 @@ export default function AddThread() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-black hover:bg-black/80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+          className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-[#354035] bg-[#D3C6AA] hover:bg-[#8F9090] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#8F9090]"
         >
           {isSubmitting ? 'Adding...' : 'Add Thread'}
         </Button>

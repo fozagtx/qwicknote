@@ -3,9 +3,9 @@ import Search from '@/components/Search'
 
 export default function dash() {
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-[#333E36] py-12">
       <div className="max-w-4xl mx-auto px-4">
-        <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">QwikThreads</h1>
+        <h1 className="scroll-m-20 text-center text-4xl font-sans tracking-tight text-balance">QwikThreads</h1>
         <p className="text-lg text-center text-gray-600 mb-12">Search valuable threads </p>
         <div className="mb-12">
           <Search />

@@ -45,11 +45,11 @@ export default function Search() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search notes..." 
-            className="flex-1 px-4 py-2 border text-black border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="flex-1 px-4 py-2 border text-black border-[#D3C6AA] rounded-lg focus:ring-2 focus:ring-[#D3C6AA] focus:border-[#D3C6AA]"
           />
           <Button 
             type="submit" 
-            className="px-6 py-2 bg-black text-white rounded-lg hover:bg-black/80 transition-colors"
+            className="px-6 py-2 bg-[#D3C6AA] text-[#354035] rounded-lg hover:bg-[#8F9090] transition-colors"
             disabled={loading}
           >
             {loading ? 'Searching...' : 'Search'}

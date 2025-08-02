@@ -11,8 +11,8 @@ async function connect() {
 const schema = new Schema(
   'Note',
   {
-    title: { type: 'string' },
-    link: { type: 'string' },
+    title: { type: 'text' },
+    link: { type: 'text' },
     image: { type: 'string' },
   },
   {
@@ -50,7 +50,7 @@ export async function searchNotes(q: string) {
 
     try {
         const notes = await repository.search()
-            .where('title').equals(q)
+            .where('title').match(q)
             .or('link').matches(q)
             .returnAll();
         return notes;
@@ -58,7 +58,20 @@ export async function searchNotes(q: string) {
         if (err?.message?.includes('Unknown Index name') || err?.message?.includes('no such index')) {
             await repository.createIndex();
             const notes = await repository.search()
-                .where('title').equals(q)
+                .where('title').match(q)
+                .or('link').matches(q)
+                .returnAll();
+            return notes;
+        }
+        if (err?.message?.includes("field of type 'string'")) {
+            try {
+                await repository.dropIndex();
+            } catch (e) {
+                
+            }
+            await repository.createIndex();
+            const notes = await repository.search()
+                .where('title').match(q)
                 .or('link').matches(q)
                 .returnAll();
             return notes;

@@ -1,23 +1,38 @@
-"use client"
+"use client";
 import { useState } from 'react';
+import { Button } from './ui/button';
 
 export default function Search() {
   const [hits, setHits] = useState([]);
   const [query, setQuery] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setLoading(true);
+    setError(null);
 
-    const response = await fetch('/api/search', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ query }),
-    });
+    try {
+      const response = await fetch('/api/search', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ query }),
+      });
 
-    const data = await response.json();
-    setHits(data.hits);
+      if (!response.ok) {
+        throw new Error('Failed to fetch search results');
+      }
+
+      const data = await response.json();
+      setHits(data.hits || []);
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -32,14 +47,18 @@ export default function Search() {
             placeholder="Search notes..." 
             className="flex-1 px-4 py-2 border text-black border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
-          <button 
+          <Button 
             type="submit" 
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="px-6 py-2 bg-black text-white rounded-lg hover:bg-black/80 transition-colors"
+            disabled={loading}
           >
-            Search
-          </button>
+            {loading ? 'Searching...' : 'Search'}
+          </Button>
         </div>
       </form>
+
+      {error && <p className="text-red-600">{error}</p>}
+
       <div className="space-y-4">
         {hits.map((hit: any) => (
           <div key={hit.id} className="p-4 border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow">

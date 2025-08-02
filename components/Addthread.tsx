@@ -54,7 +54,7 @@ export default function AddThread() {
           <input
             id="title"
             {...register('title')}
-            className="w-full px-3 py-2 border text-black border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-black focus:border-black"
+            className="w-full px-3 py-2 border text-black border-[#D3C6AA] rounded-lg focus:outline-none focus:ring-[#D3C6AA] focus:border-[#D3C6AA]"
           />
           {errors.title && <p className="text-red-500 text-sm mt-1">{errors.title.message}</p>}
         </div>
@@ -66,7 +66,7 @@ export default function AddThread() {
           <textarea
             id="link"
             {...register('link')}
-            className="w-full px-3 py-2 border text-black border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 border text-black border-[#D3C6AA] rounded-lg focus:outline-none focus:ring-[#D3C6AA] focus:border-[#D3C6AA]"
           />
           {errors.link && <p className="text-red-500 text-sm mt-1">{errors.link.message}</p>}
         </div>
@@ -78,7 +78,7 @@ export default function AddThread() {
           <input
             id="image"
             {...register('image')}
-            className="w-full px-3 py-2 border text-black border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 border text-black border-[#D3C6AA] rounded-lg focus:outline-none focus:ring-[#D3C6AA] focus:border-[#D3C6AA]"
           />
           {errors.image && <p className="text-red-500 text-sm mt-1">{errors.image.message}</p>}
         </div>
